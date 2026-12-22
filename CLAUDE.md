@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**Newsar** is an AI-powered news aggregation platform that collects RSS feeds, classifies articles using an LLM (Gemini 2.5 Flash-Lite, local Ollama fallback), generates embeddings for semantic similarity, clusters articles into stories, and provides multi-perspective news analysis.
+**Newsar** is an AI-powered news aggregation platform that collects RSS feeds, classifies articles using an LLM (Claude Haiku 5.5, with Gemini and local Ollama as fallbacks), generates embeddings for semantic similarity, clusters articles into stories, and provides multi-perspective news analysis.
 
 **Vision:** Combat disinformation by providing comprehensive news coverage from multiple perspectives, pre-classified by political bias, enabling users to form evidence-based judgments.
 
@@ -63,20 +63,16 @@ Articles   Full Content      Language/Bias/    Similarity   Story Groups  Keywor
 
 **Workers:**
 - `server/workers/feedWorker.ts`: Processes feed fetch, extraction, classification, embeddings, analysis
-- `server/workers/topicRelationshipWorker.ts`: Computes topic relationships and entity connections
 
 **Queue System:**
 - `server/queues/feedQueue.ts`: Job queue management for article pipeline
-- `server/queues/topicRelationshipQueue.ts`: Topic computation jobs
 - Priority levels: 5 (breaking), 10 (recent), 15 (fresh), 30 (old)
 
-### Auto Pipeline (`server/services/autoPipeline.ts`)
+### Scheduling (cron)
 
-Monitors system load and automatically queues jobs:
-- Checks every 5 minutes
-- Respects CPU (80%) and memory (85%) thresholds
-- Automatically queues: extraction → classification → embeddings → analysis
-- Triggers topic relationship computation after story updates
+Cron decides when work runs. The `queue:*` scripts add BullMQ jobs that the always-running `newsar-worker` processes; clustering, `stories:narrate` and `relationships:compute` run directly in their cron scripts. See `crontab -l` for the schedule.
+
+`server/services/autoPipeline.ts` still exists, but it is not started (`server/plugins/initPipeline.ts` skips it in favour of cron).
 
 ## OSINT Network Graph (NEW)
 
@@ -112,7 +108,6 @@ npm run dev                    # Start development server (port 3050)
 npm run build                  # Build for production
 pm2 restart newsar             # Restart main app in production
 pm2 restart newsar-worker      # Restart feed worker
-pm2 restart newsar-topic-worker # Restart topic worker
 pm2 logs newsar                # View logs
 ```
 
@@ -175,7 +170,6 @@ npm run test:extract [id]      # Test content extraction for article ID
 npm run test:classify [id]     # Test classification for article ID
 npm run test:similarity [id]   # Test similarity search for article ID
 npm run test:analyze [id]      # Test analysis for article ID
-npm run test:topics            # Test topic relationship computation
 ```
 
 ### Stock ML Pipeline
@@ -224,23 +218,32 @@ See `TRADING_SIGNALS_ASSESSMENT.md` for detailed performance analysis.
 ### LLM Configuration
 
 **Production setup (as of 2026-10-24):**
-- Classification layer (entities, framing, keywords, sentiment): **Gemini `gemini-2.5-flash-lite`** (`GEMINI_MODEL`), because `FORCE_GEMINI=true`
-- Summarization layer (article summaries, story summaries/headlines, story narratives): **Gemini `gemini-2.5-flash`** (`GEMINI_SUMMARY_MODEL`, falls back to `GEMINI_MODEL`; resolved by `getSummaryModel()` in `server/utils/gemini.ts`). Chosen on 2026-10-24 after a 4-model test: same classification quality on the lite model, but Flash summaries were more accurate and its narratives caught outlet perspective differences that Flash-Lite missed.
+- Classification layer (entities, framing, keywords, sentiment): **Claude `claude-haiku-5-5`** (`CLAUDE_MODEL`), because `FORCE_CLAUDE=true`
+- Summarization layer (article summaries, story summaries/headlines, story narratives): **Claude `claude-haiku-5-5`** (`CLAUDE_SUMMARY_MODEL`, falls back to `CLAUDE_MODEL`). Callers choose the layer with `layer: 'summary'`; `getClaudeModel()` in `server/utils/claude.ts` resolves the model.
+- Gemini fallback: `gemini-2.5-flash-lite` (`GEMINI_MODEL`) for classification, `gemini-2.5-flash` (`GEMINI_SUMMARY_MODEL`, resolved by `getSummaryModel()` in `server/utils/gemini.ts`) for summaries
 - Gemini batch jobs: `GEMINI_BATCH_MODEL` (default `gemini-2.5-flash-lite`, `server/utils/geminiBatch.ts`)
 - Embeddings: `nomic-embed-text` (768 dimensions) on local Ollama (`http://localhost:11434`)
 - Local chat fallback: `llama3.2:3b` on local Ollama
 - RunPod: **disabled** (`RUNPOD_ENABLED=false`)
 
 **Provider fallback chain** (`generateChatCompletion` / JSON variant in `server/utils/ollama.ts`):
-1. Gemini, if `FORCE_GEMINI=true` and a Gemini key is set
-2. OpenRouter, if an OpenRouter key is set (currently none, so this step is skipped)
-3. Ollama primary URL, then fallback URL
+1. Claude, if `FORCE_CLAUDE=true` and an Anthropic key is set
+2. Gemini, if `FORCE_GEMINI=true` and a Gemini key is set
+3. OpenRouter, if an OpenRouter key is set (currently none, so this step is skipped)
+4. Ollama primary URL, then fallback URL
 
-If Gemini fails (for example, when credits run out), jobs silently drop to `llama3.2:3b`, which gives noticeably weaker output. Check `[LLM] ✗ Gemini API failed` in the logs.
+`server/services/storyNarrator.ts` has its own switch: Claude, then Gemini, with no Ollama fallback.
+
+Fallbacks are silent apart from the logs: check for `[LLM] ✗ Claude API failed` and `[LLM] ✗ Gemini API failed`. If both fail (for example, when credits run out), jobs drop to `llama3.2:3b`, which gives noticeably weaker output.
+
+Claude needs more `maxTokens` than Gemini for the same JSON (a truncated response falls back to Gemini), and the API rejects `temperature`.
 
 **Environment variables** (`.env` and `ecosystem.config.cjs`; keep them in sync):
 ```bash
-FORCE_GEMINI=true
+FORCE_CLAUDE=true
+CLAUDE_MODEL=claude-haiku-5-5
+CLAUDE_SUMMARY_MODEL=claude-haiku-5-5
+FORCE_GEMINI=true                # fallback when Claude fails
 GEMINI_MODEL=gemini-2.5-flash-lite
 GEMINI_SUMMARY_MODEL=gemini-2.5-flash
 OLLAMA_BASE_URL=http://localhost:11434
@@ -248,8 +251,6 @@ OLLAMA_CHAT_MODEL=llama3.2:3b
 OLLAMA_EMBED_MODEL=nomic-embed-text
 RUNPOD_ENABLED=false
 ```
-
-`server/utils/claude.ts` also exists (`CLAUDE_MODEL`, default `claude-3-5-haiku-20241022`), but it is commented out in `.env`.
 
 ### RunPod On-Demand Pod Management (currently disabled)
 
@@ -450,7 +451,6 @@ GET /api/admin/runpod/idle?forceCheck=true
 ```bash
 pm2 logs newsar                # Main app logs
 pm2 logs newsar-worker         # Worker logs (shows pod waits)
-pm2 logs newsar-topic-worker   # Topic worker logs
 ```
 
 **Key Log Patterns:**
@@ -482,7 +482,7 @@ curl http://localhost:3050/api/admin/runpod/idle?forceCheck=true
 **Manual Operations:**
 ```bash
 # Restart PM2 processes to reload config
-pm2 restart newsar newsar-worker newsar-topic-worker
+pm2 restart newsar newsar-worker
 
 # Disable RunPod temporarily (use static URL)
 # Set RUNPOD_ENABLED=false in ecosystem.config.cjs, then:
@@ -550,7 +550,7 @@ Status fields:
 | Analysis | 35s | 1 | qwen2.5:14b (RunPod era) |
 | Entity Summary | 10-15s | 1 | qwen2.5:14b (RunPod era) |
 
-Timings were measured on RunPod qwen2.5:14b and have not been re-benchmarked on Gemini.
+Timings were measured on RunPod qwen2.5:14b and have not been re-benchmarked on Claude or Gemini.
 
 ### Nitro Route Patterns
 
@@ -641,11 +641,9 @@ server/
 │   ├── autoPipeline.ts
 │   └── storyTrending.ts
 ├── queues/             # BullMQ job queues
-│   ├── feedQueue.ts
-│   └── topicRelationshipQueue.ts
+│   └── feedQueue.ts
 ├── workers/            # Background workers
-│   ├── feedWorker.ts
-│   └── topicRelationshipWorker.ts
+│   └── feedWorker.ts
 ├── scripts/            # Batch processing scripts
 │   ├── batchFetch.ts
 │   ├── batchExtract.ts
@@ -654,7 +652,7 @@ server/
 │   ├── batchAnalyze.ts
 │   ├── generateEntitySummaries.ts
 │   └── updateStoryTrending.ts
-└── utils/              # LLM clients (ollama.ts routes Gemini/OpenRouter/Ollama), Redis, helpers
+└── utils/              # LLM clients (ollama.ts routes Claude/Gemini/OpenRouter/Ollama), Redis, helpers
 ```
 
 ## Entity Summary Generation
@@ -674,11 +672,10 @@ This processes the top 20 entities by trending score and creates/updates their s
 
 ## PM2 Production Setup
 
-Three processes run in production:
+Two processes run in production:
 
 1. **newsar** (port 3050): Main Nuxt app, cluster mode
 2. **newsar-worker**: Feed processing worker (extraction, classification, etc.)
-3. **newsar-topic-worker**: Topic relationship computation
 
 All configured in `ecosystem.config.cjs` with environment variables.
 
@@ -697,7 +694,7 @@ Updated by `server/scripts/updateStoryTrending.ts` (should be run periodically).
 
 - Reclustering (`npm run test:cluster 0.5 2`, cron every 4h) keeps a story's ID when a new cluster continues it; dissolved IDs get a row in `story_redirects` and `/stories/{old}` 301s to the successor. `--dry-run` reports kept/new/removed without writing. Never go back to delete-all: narratives, metrics and shared URLs hang off the ID.
 - Articles isolated by >14 days from the rest of their cluster are pruned after orphan assignment.
-- `npm run stories:narrate [limit]` (cron :30 every 4h) writes `story_narratives` (headline, lede, background, dated developments, per-outlet framing, agree/differ, open questions) with Gemini flash-lite from member article summaries, and copies headline/lede into `stories.name`/`stories.summary` for lists. Regenerates only when a story grows ≥20% (min 3 articles) or <70% of narrated articles remain. `--story id[,id] --dry-run` to test.
+- `npm run stories:narrate [limit]` (cron :30 every 4h) writes `story_narratives` (headline, lede, background, dated developments, per-outlet framing, agree/differ, open questions) with the summary-layer model (Claude Haiku 5.5, Gemini fallback) from member article summaries, and copies headline/lede into `stories.name`/`stories.summary` for lists. Regenerates only when a story grows ≥20% (min 3 articles) or <70% of narrated articles remain. `--story id[,id] --dry-run` to test.
 - Story page `/stories/[id]` works without a narrative (day-by-day headlines, outlet headline comparison); "Related stories over time" links stories sharing ≥2 primary entities.
 
 ### Visitor Statistics
