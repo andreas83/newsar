@@ -1,0 +1,1646 @@
+[
+  {
+    "id": 135823,
+    "outlet": "ProPublica",
+    "title": "Utah Leaders Promised a Refuge for Immigrants. They’ve Aided Trump’s Mass Deportation Effort.",
+    "outletBias": -0.4,
+    "runs": {
+      "claude": {
+        "entOk": true,
+        "entities": [
+          {
+            "name": "Utah Compact",
+            "type": "topic",
+            "subtype": "policy",
+            "relevance": 0.9,
+            "mentions": 5,
+            "role": "context"
+          },
+          {
+            "name": "Spencer Cox",
+            "type": "person",
+            "subtype": "politician",
+            "relevance": 0.85,
+            "mentions": 3,
+            "role": "protagonist"
+          },
+          {
+            "name": "Donald Trump",
+            "type": "person",
+            "subtype": "politician",
+            "relevance": 0.8,
+            "mentions": 2,
+            "role": "context"
+          },
+          {
+            "name": "Paul Mero",
+            "type": "person",
+            "subtype": "academic",
+            "relevance": 0.5,
+            "mentions": 1,
+            "role": "neutral"
+          },
+          {
+            "name": "Sutherland Institute",
+            "type": "organization",
+            "subtype": "ngo",
+            "relevance": 0.45,
+            "mentions": 1,
+            "role": "context"
+          },
+          {
+            "name": "The Church of Jesus Christ of Latter-day Saints",
+            "type": "organization",
+            "subtype": "religious",
+            "relevance": 0.6,
+            "mentions": 2,
+            "role": "context"
+          },
+          {
+            "name": "Management & Training Corporation",
+            "type": "organization",
+            "subtype": "company",
+            "relevance": 0.5,
+            "mentions": 1,
+            "role": "context"
+          },
+          {
+            "name": "American Express",
+            "type": "organization",
+            "subtype": "company",
+            "relevance": 0.3,
+            "mentions": 1,
+            "role": "neutral"
+          },
+          {
+            "name": "Immigration and Customs Enforcement (ICE)",
+            "type": "organization",
+            "subtype": "law_enforcement",
+            "relevance": 0.7,
+            "mentions": 2,
+            "role": "antagonist"
+          },
+          {
+            "name": "ProPublica",
+            "type": "organization",
+            "subtype": "media",
+            "relevance": 0.45,
+            "mentions": 1,
+            "role": "neutral"
+          },
+          {
+            "name": "The Utah Investigative Journalism Project",
+            "type": "organization",
+            "subtype": "media",
+            "relevance": 0.45,
+            "mentions": 1,
+            "role": "neutral"
+          },
+          {
+            "name": "Mass Deportation Policy",
+            "type": "topic",
+            "subtype": "policy",
+            "relevance": 0.75,
+            "mentions": 3,
+            "role": "context"
+          }
+        ],
+        "entCall": {
+          "ms": 3085.2982140000004,
+          "input": 1703,
+          "output": 653,
+          "stop": "end_turn",
+          "requests": 1
+        },
+        "notInText": [
+          "Immigration and Customs Enforcement (ICE)",
+          "Mass Deportation Policy"
+        ],
+        "biasOk": true,
+        "bias": {
+          "bias": -0.3,
+          "confidence": 0.6,
+          "method": "ollama",
+          "reasoning": "The article presents substantive facts (the Utah Compact, the 2025 cooperation law, doubled detentions) but its headline and framing cast the state's leaders as having broken a promise, favoring a progressive-leaning reading of immigration enforcement. It would be more neutral with fuller representation of the government's rationale and the views of the 19 leaders who still back the compact.",
+          "techniques": [
+            "Loaded framing through the headline's juxtaposition of 'refuge' promises against 'aided Trump's mass deportation effort'",
+            "Selective emphasis on negative outcomes (doubled ICE detentions, silence of leaders) while framing the compact's signatories as hypocritical",
+            "Use of 'mass deportation' terminology rather than neutral enforcement language",
+            "Omission of context on the 2025 law's stated rationale, state or federal officials' justifications, and whether cooperation was voluntary or mandated",
+            "Low-response sourcing: only 31 of 200+ contacted leaders replied, with the story leaning on silence as evidence of complicity",
+            "Narrative framing of Utah's history as a 'rare' welcoming conservative state, positioning current policy as a betrayal of that identity"
+          ],
+          "classification": "Center-Left"
+        },
+        "biasCall": {
+          "ms": 3183.7211500000003,
+          "input": 1352,
+          "output": 429,
+          "stop": "end_turn",
+          "requests": 1
+        }
+      },
+      "claude-repeat": {
+        "entOk": true,
+        "entities": [
+          {
+            "name": "Utah Compact",
+            "type": "topic",
+            "subtype": "policy",
+            "relevance": 0.9,
+            "mentions": 5,
+            "role": "protagonist"
+          },
+          {
+            "name": "Spencer Cox",
+            "type": "person",
+            "subtype": "politician",
+            "relevance": 0.85,
+            "mentions": 3,
+            "role": "protagonist"
+          },
+          {
+            "name": "Donald Trump",
+            "type": "person",
+            "subtype": "politician",
+            "relevance": 0.8,
+            "mentions": 2,
+            "role": "antagonist"
+          },
+          {
+            "name": "Paul Mero",
+            "type": "person",
+            "subtype": "academic",
+            "relevance": 0.4,
+            "mentions": 1,
+            "role": "neutral"
+          },
+          {
+            "name": "Immigration Customs Enforcement (ICE)",
+            "type": "organization",
+            "subtype": "law_enforcement",
+            "relevance": 0.75,
+            "mentions": 2,
+            "role": "antagonist"
+          },
+          {
+            "name": "The Church of Jesus Christ of Latter-day Saints",
+            "type": "organization",
+            "subtype": "religious",
+            "relevance": 0.6,
+            "mentions": 3,
+            "role": "context"
+          },
+          {
+            "name": "Sutherland Institute",
+            "type": "organization",
+            "subtype": "ngo",
+            "relevance": 0.35,
+            "mentions": 1,
+            "role": "context"
+          },
+          {
+            "name": "Management & Training Corporation",
+            "type": "organization",
+            "subtype": "company",
+            "relevance": 0.4,
+            "mentions": 1,
+            "role": "context"
+          },
+          {
+            "name": "ProPublica",
+            "type": "organization",
+            "subtype": "media",
+            "relevance": 0.45,
+            "mentions": 1,
+            "role": "neutral"
+          },
+          {
+            "name": "Utah Investigative Journalism Project",
+            "type": "organization",
+            "subtype": "media",
+            "relevance": 0.4,
+            "mentions": 1,
+            "role": "neutral"
+          },
+          {
+            "name": "Utah",
+            "type": "location",
+            "subtype": "region",
+            "relevance": 0.8,
+            "mentions": 7,
+            "role": "context"
+          },
+          {
+            "name": "United States",
+            "type": "location",
+            "subtype": "country",
+            "relevance": 0.6,
+            "mentions": 2,
+            "role": "context"
+          }
+        ],
+        "entCall": {
+          "ms": 3027.516834,
+          "input": 1703,
+          "output": 652,
+          "stop": "end_turn",
+          "requests": 1
+        },
+        "notInText": [
+          "Immigration Customs Enforcement (ICE)",
+          "United States"
+        ],
+        "biasOk": false,
+        "bias": {
+          "bias": 0,
+          "confidence": 0.2,
+          "method": "ollama",
+          "reasoning": "Ollama analysis failed: Malformed JSON response from Ollama"
+        },
+        "biasCall": {
+          "ms": 4345.5173429999995,
+          "input": 1352,
+          "output": 559,
+          "stop": "end_turn",
+          "requests": 1
+        }
+      },
+      "local": {
+        "entOk": true,
+        "entities": [
+          {
+            "name": "Spencer Cox",
+            "type": "person",
+            "subtype": "politician",
+            "relevance": 0.95,
+            "mentions": 3,
+            "role": "antagonist"
+          },
+          {
+            "name": "Donald Trump",
+            "type": "person",
+            "subtype": "politician",
+            "relevance": 0.85,
+            "mentions": 2,
+            "role": "antagonist"
+          },
+          {
+            "name": "Paul Mero",
+            "type": "person",
+            "subtype": "activist",
+            "relevance": 0.55,
+            "mentions": 1,
+            "role": "context"
+          },
+          {
+            "name": "Utah Compact",
+            "type": "topic",
+            "subtype": "policy",
+            "relevance": 0.95,
+            "mentions": 5,
+            "role": "protagonist"
+          },
+          {
+            "name": "The Church of Jesus Christ of Latter-day Saints",
+            "type": "organization",
+            "subtype": "religious",
+            "relevance": 0.7,
+            "mentions": 2,
+            "role": "context"
+          },
+          {
+            "name": "Immigration and Customs Enforcement (ICE)",
+            "type": "organization",
+            "subtype": "law_enforcement",
+            "relevance": 0.8,
+            "mentions": 2,
+            "role": "antagonist"
+          },
+          {
+            "name": "Sutherland Institute",
+            "type": "organization",
+            "subtype": "ngo",
+            "relevance": 0.45,
+            "mentions": 1,
+            "role": "context"
+          },
+          {
+            "name": "Management & Training Corporation",
+            "type": "organization",
+            "subtype": "company",
+            "relevance": 0.5,
+            "mentions": 1,
+            "role": "antagonist"
+          },
+          {
+            "name": "Salt Lake Chamber",
+            "type": "organization",
+            "subtype": "ngo",
+            "relevance": 0.4,
+            "mentions": 1,
+            "role": "context"
+          },
+          {
+            "name": "American Express",
+            "type": "organization",
+            "subtype": "company",
+            "relevance": 0.35,
+            "mentions": 1,
+            "role": "context"
+          },
+          {
+            "name": "Utah",
+            "type": "location",
+            "subtype": "region",
+            "relevance": 0.9,
+            "mentions": 6,
+            "role": "context"
+          },
+          {
+            "name": "ProPublica",
+            "type": "organization",
+            "subtype": "media",
+            "relevance": 0.5,
+            "mentions": 1,
+            "role": "context"
+          }
+        ],
+        "entCall": {
+          "ms": 123892.093037,
+          "input": 1089,
+          "output": 389,
+          "stop": "end_turn",
+          "requests": 1
+        },
+        "notInText": [
+          "Immigration and Customs Enforcement (ICE)"
+        ],
+        "biasOk": true,
+        "bias": {
+          "bias": -0.4,
+          "confidence": 0.72,
+          "method": "ollama",
+          "reasoning": "The article relies on factual reporting but frames the narrative around perceived betrayal and moral failure, contrasting Utah's progressive past with its current cooperation with federal immigration enforcement. The tone, selection of details, and headline framing consistently lean center-left, sympathetic to immigrant communities and critical of policy shifts, while lacking direct conservative counter-arguments from Utah leadership.",
+          "techniques": [
+            "loaded title framing ('Aided Trump's Mass Deportation Effort' implies moral betrayal)",
+            "moral/historical appeal (LDS refugee heritage used to establish an implicit moral standard)",
+            "selective juxtaposition (past inclusive policies contrasted with current actions to imply hypocrisy)",
+            "passive-aggressive emphasis ('Keeping Quiet' as a highlighted header implies complicity)",
+            "omission of conservative perspectives on immigration enforcement priorities",
+            "statutory fact presented alongside moral judgment without explicit commentary",
+            "cherry-picked data (noting only the 19 who still support the compact, not the broader responses)"
+          ],
+          "classification": "Center-Left"
+        },
+        "biasCall": {
+          "ms": 110526.878183,
+          "input": 886,
+          "output": 255,
+          "stop": "end_turn",
+          "requests": 1
+        }
+      }
+    }
+  },
+  {
+    "id": 135563,
+    "outlet": "The Guardian - World News",
+    "title": "House plans to vote on overriding Trump veto of Epstein Files Transparency Act",
+    "outletBias": -0.4,
+    "runs": {
+      "claude": {
+        "entOk": true,
+        "entities": [
+          {
+            "name": "Donald Trump",
+            "type": "person",
+            "subtype": "politician",
+            "relevance": 0.98,
+            "mentions": 5,
+            "role": "antagonist"
+          },
+          {
+            "name": "Epstein Files Transparency Act",
+            "type": "topic",
+            "subtype": "policy",
+            "relevance": 0.95,
+            "mentions": 5,
+            "role": "neutral"
+          },
+          {
+            "name": "Jeffrey Epstein",
+            "type": "person",
+            "subtype": "politician",
+            "relevance": 0.8,
+            "mentions": 3,
+            "role": "context"
+          },
+          {
+            "name": "Virginia Giuffre",
+            "type": "person",
+            "subtype": "activist",
+            "relevance": 0.5,
+            "mentions": 1,
+            "role": "context"
+          },
+          {
+            "name": "Sky Roberts",
+            "type": "person",
+            "subtype": "activist",
+            "relevance": 0.45,
+            "mentions": 1,
+            "role": "neutral"
+          },
+          {
+            "name": "Tom Cotton",
+            "type": "person",
+            "subtype": "politician",
+            "relevance": 0.6,
+            "mentions": 2,
+            "role": "protagonist"
+          },
+          {
+            "name": "Chuck Schumer",
+            "type": "person",
+            "subtype": "politician",
+            "relevance": 0.6,
+            "mentions": 2,
+            "role": "protagonist"
+          },
+          {
+            "name": "United States House of Representatives",
+            "type": "organization",
+            "subtype": "government",
+            "relevance": 0.85,
+            "mentions": 4,
+            "role": "protagonist"
+          },
+          {
+            "name": "United States Senate",
+            "type": "organization",
+            "subtype": "government",
+            "relevance": 0.75,
+            "mentions": 4,
+            "role": "protagonist"
+          },
+          {
+            "name": "United States Department of Justice",
+            "type": "organization",
+            "subtype": "government",
+            "relevance": 0.55,
+            "mentions": 1,
+            "role": "neutral"
+          },
+          {
+            "name": "Truth Social",
+            "type": "organization",
+            "subtype": "media",
+            "relevance": 0.35,
+            "mentions": 1,
+            "role": "context"
+          },
+          {
+            "name": "United States",
+            "type": "location",
+            "subtype": "country",
+            "relevance": 0.7,
+            "mentions": 3,
+            "role": "context"
+          }
+        ],
+        "entCall": {
+          "ms": 3037.6114599999996,
+          "input": 1705,
+          "output": 620,
+          "stop": "end_turn",
+          "requests": 1
+        },
+        "notInText": [
+          "United States House of Representatives",
+          "United States Senate",
+          "United States Department of Justice",
+          "United States"
+        ],
+        "biasOk": true,
+        "bias": {
+          "bias": -0.3,
+          "confidence": 0.7,
+          "method": "ollama",
+          "reasoning": "The article reports procedural facts accurately, but its word choices and sourcing lean toward the critics of Trump's veto, with his stated constitutional and crime-resource arguments given minimal space. The overall framing is closer to a critical news report than to a neutral account, so a moderate center-left tilt is assessed.",
+          "techniques": [
+            "Loaded adjectives and verbs (e.g., 'barrage of criticism', 'attacking the decision', 'doubled down')",
+            "Selective sourcing: prominent quotes from victims' relatives and critics (Sky Roberts, Tom Cotton) while Trump's rationale is summarized in a single sentence",
+            "Omission of the administration's full legal reasoning and of supporters' arguments on privacy and investigative concerns",
+            "Framing Trump as antagonist through characterizations like 'doing it to your face' and 'wrong', while Congress is cast as the corrective force ('pushing back')",
+            "Authority appeal via bipartisan framing ('both sides of the aisle'), which signals consensus against the president",
+            "Partial appeal to emotion through quoted calls to feel 'mad and angry' and 'hopeful'"
+          ],
+          "classification": "Center-Left"
+        },
+        "biasCall": {
+          "ms": 3043.302568,
+          "input": 1344,
+          "output": 419,
+          "stop": "end_turn",
+          "requests": 1
+        }
+      },
+      "claude-repeat": {
+        "entOk": true,
+        "entities": [
+          {
+            "name": "Donald Trump",
+            "type": "person",
+            "subtype": "politician",
+            "relevance": 0.95,
+            "mentions": 5,
+            "role": "antagonist"
+          },
+          {
+            "name": "Epstein Files Transparency Act",
+            "type": "topic",
+            "subtype": "policy",
+            "relevance": 0.9,
+            "mentions": 5,
+            "role": "neutral"
+          },
+          {
+            "name": "Jeffrey Epstein",
+            "type": "person",
+            "subtype": "politician",
+            "relevance": 0.7,
+            "mentions": 3,
+            "role": "context"
+          },
+          {
+            "name": "Virginia Giuffre",
+            "type": "person",
+            "subtype": "activist",
+            "relevance": 0.4,
+            "mentions": 1,
+            "role": "context"
+          },
+          {
+            "name": "Sky Roberts",
+            "type": "person",
+            "subtype": "activist",
+            "relevance": 0.4,
+            "mentions": 1,
+            "role": "neutral"
+          },
+          {
+            "name": "Tom Cotton",
+            "type": "person",
+            "subtype": "politician",
+            "relevance": 0.5,
+            "mentions": 1,
+            "role": "neutral"
+          },
+          {
+            "name": "Chuck Schumer",
+            "type": "person",
+            "subtype": "politician",
+            "relevance": 0.5,
+            "mentions": 1,
+            "role": "neutral"
+          },
+          {
+            "name": "United States Congress",
+            "type": "organization",
+            "subtype": "government",
+            "relevance": 0.7,
+            "mentions": 3,
+            "role": "neutral"
+          },
+          {
+            "name": "House of Representatives",
+            "type": "organization",
+            "subtype": "government",
+            "relevance": 0.7,
+            "mentions": 4,
+            "role": "protagonist"
+          },
+          {
+            "name": "Senate",
+            "type": "organization",
+            "subtype": "government",
+            "relevance": 0.6,
+            "mentions": 3,
+            "role": "protagonist"
+          },
+          {
+            "name": "Department of Justice",
+            "type": "organization",
+            "subtype": "government",
+            "relevance": 0.5,
+            "mentions": 1,
+            "role": "neutral"
+          },
+          {
+            "name": "United States",
+            "type": "location",
+            "subtype": "country",
+            "relevance": 0.6,
+            "mentions": 3,
+            "role": "context"
+          }
+        ],
+        "entCall": {
+          "ms": 2939.616349,
+          "input": 1705,
+          "output": 614,
+          "stop": "end_turn",
+          "requests": 1
+        },
+        "notInText": [
+          "United States Congress",
+          "United States"
+        ],
+        "biasOk": true,
+        "bias": {
+          "bias": -0.3,
+          "confidence": 0.7,
+          "method": "ollama",
+          "reasoning": "The article is largely factual on procedure (veto override thresholds, prior congressional passage) but relies on emotionally charged language and quotes overwhelmingly from critics while giving the administration's justification minimal space. This selective sourcing and framing modestly favors the opposition position, though the reporting remains substantively informative.",
+          "techniques": [
+            "Loaded verbs and emotive adjectives ('barrage of criticism', 'attacking the decision', 'doubled down')",
+            "Selective sourcing: victim-family and bipartisan critics quoted prominently while administration's stated rationale (unconstitutionality, privacy, crime resources) is summarized in one sentence with no supporting detail or rebuttal",
+            "Framing the president as the antagonist through action verbs and juxtaposition of his claims with critics' moral language ('wrong', 'mad and angry', 'hopeful')",
+            "Omission: no explanation of the constitutional argument, no detail on what privacy interests are at stake, no perspective from supporters of the veto",
+            "Headline and lede emphasize conflict and presidential defiance rather than the legislative mechanics, tilting toward dramatic framing"
+          ],
+          "classification": "Center-Left"
+        },
+        "biasCall": {
+          "ms": 3572.1863540000004,
+          "input": 1344,
+          "output": 417,
+          "stop": "end_turn",
+          "requests": 1
+        }
+      },
+      "local": {
+        "entOk": true,
+        "entities": [
+          {
+            "name": "Donald Trump",
+            "type": "person",
+            "subtype": "executive",
+            "relevance": 1,
+            "mentions": 6,
+            "role": "antagonist"
+          },
+          {
+            "name": "Jeffrey Epstein",
+            "type": "person",
+            "relevance": 0.9,
+            "mentions": 4,
+            "role": "context"
+          },
+          {
+            "name": "Epstein Files Transparency Act",
+            "type": "topic",
+            "subtype": "policy",
+            "relevance": 0.95,
+            "mentions": 3,
+            "role": "protagonist"
+          },
+          {
+            "name": "Virginia Giuffre",
+            "type": "person",
+            "subtype": "activist",
+            "relevance": 0.7,
+            "mentions": 1,
+            "role": "context"
+          },
+          {
+            "name": "Sky Roberts",
+            "type": "person",
+            "subtype": "activist",
+            "relevance": 0.6,
+            "mentions": 1,
+            "role": "protagonist"
+          },
+          {
+            "name": "Tom Cotton",
+            "type": "person",
+            "subtype": "politician",
+            "relevance": 0.65,
+            "mentions": 2,
+            "role": "protagonist"
+          },
+          {
+            "name": "Chuck Schumer",
+            "type": "person",
+            "subtype": "politician",
+            "relevance": 0.7,
+            "mentions": 2,
+            "role": "protagonist"
+          },
+          {
+            "name": "United States Congress (House of Representatives and Senate)",
+            "type": "organization",
+            "subtype": "government",
+            "relevance": 0.9,
+            "mentions": 3,
+            "role": "context"
+          },
+          {
+            "name": "United States Department of Justice (DOJ)",
+            "type": "organization",
+            "subtype": "law_enforcement",
+            "relevance": 0.55,
+            "mentions": 1,
+            "role": "context"
+          },
+          {
+            "name": "Truth Social",
+            "type": "organization",
+            "subtype": "company",
+            "relevance": 0.4,
+            "mentions": 1,
+            "role": "context"
+          },
+          {
+            "name": "United States",
+            "type": "location",
+            "subtype": "country",
+            "relevance": 0.85,
+            "mentions": 2,
+            "role": "context"
+          },
+          {
+            "name": "Government transparency",
+            "type": "topic",
+            "subtype": "policy",
+            "relevance": 0.6,
+            "mentions": 2,
+            "role": "context"
+          }
+        ],
+        "entCall": {
+          "ms": 137133.72182,
+          "input": 1091,
+          "output": 388,
+          "stop": "end_turn",
+          "requests": 1
+        },
+        "notInText": [
+          "United States Congress (House of Representatives and Senate)",
+          "United States Department of Justice (DOJ)",
+          "United States",
+          "Government transparency"
+        ],
+        "biasOk": true,
+        "bias": {
+          "bias": -0.35,
+          "confidence": 0.72,
+          "method": "ollama",
+          "reasoning": "The article frames the story as a transparency-versus-obstruction narrative, using emotionally charged language and victim testimony to elicit sympathy while presenting Trump's constitutional and practical objections more briefly. The inclusion of a Republican senator agreeing with the override attempt provides some bipartisan balance, but the overall rhetorical structure—including word choices like 'doubled down' and 'barrage of criticism'—leans clearly toward a center-left perspective sympathetic to the transparency effort and skeptical of Trump's veto.",
+          "techniques": [
+            "Loaded language ('barrage of criticism', 'attacking the decision', 'doubled down')",
+            "Emotional witness testimony given prominent platform (victim relative quote framed as moral authority)",
+            "Selective quoting that highlights criticism while Trump's stated rationale is briefly summarized",
+            "Implicit legitimization framing ('The American people expect complete transparency')",
+            "Contrast framing positioning Trump as obstructionist against bipartisan 'transparency' advocates",
+            "Use of scare-quote on 'scandal' to imply controversy despite near-unanimous legislative support"
+          ],
+          "classification": "Center-Left"
+        },
+        "biasCall": {
+          "ms": 112278.34175999998,
+          "input": 881,
+          "output": 225,
+          "stop": "end_turn",
+          "requests": 1
+        }
+      }
+    }
+  },
+  {
+    "id": 135523,
+    "outlet": "BBC News - World",
+    "title": "India and EU sign 'mother of all deals' as Trump reshapes global trade",
+    "outletBias": 0,
+    "runs": {
+      "claude": {
+        "entOk": true,
+        "entities": [
+          {
+            "name": "Narendra Modi",
+            "type": "person",
+            "subtype": "politician",
+            "relevance": 0.95,
+            "mentions": 2,
+            "role": "protagonist"
+          },
+          {
+            "name": "Ursula von der Leyen",
+            "type": "person",
+            "subtype": "politician",
+            "relevance": 0.9,
+            "mentions": 2,
+            "role": "protagonist"
+          },
+          {
+            "name": "India",
+            "type": "location",
+            "subtype": "country",
+            "relevance": 0.9,
+            "mentions": 6,
+            "role": "protagonist"
+          },
+          {
+            "name": "European Union (EU)",
+            "type": "organization",
+            "subtype": "intergovernmental",
+            "relevance": 0.9,
+            "mentions": 5,
+            "role": "protagonist"
+          },
+          {
+            "name": "Donald Trump",
+            "type": "person",
+            "subtype": "politician",
+            "relevance": 0.6,
+            "mentions": 1,
+            "role": "context"
+          },
+          {
+            "name": "Global Trade Research Initiative (GTRI)",
+            "type": "organization",
+            "subtype": "ngo",
+            "relevance": 0.6,
+            "mentions": 3,
+            "role": "neutral"
+          },
+          {
+            "name": "Confederation of Indian Industry (CII)",
+            "type": "organization",
+            "subtype": "ngo",
+            "relevance": 0.5,
+            "mentions": 1,
+            "role": "neutral"
+          },
+          {
+            "name": "R Mukundan",
+            "type": "person",
+            "subtype": "executive",
+            "relevance": 0.45,
+            "mentions": 1,
+            "role": "neutral"
+          },
+          {
+            "name": "European Parliament",
+            "type": "organization",
+            "subtype": "government",
+            "relevance": 0.45,
+            "mentions": 1,
+            "role": "context"
+          },
+          {
+            "name": "India-EU Free Trade Agreement",
+            "type": "event",
+            "subtype": "diplomatic",
+            "relevance": 0.85,
+            "mentions": 3,
+            "role": "protagonist"
+          },
+          {
+            "name": "Global Trade Realignment",
+            "type": "topic",
+            "subtype": "economic",
+            "relevance": 0.5,
+            "mentions": 1,
+            "role": "context"
+          }
+        ],
+        "entCall": {
+          "ms": 2776.961798,
+          "input": 1398,
+          "output": 599,
+          "stop": "end_turn",
+          "requests": 1
+        },
+        "notInText": [
+          "Narendra Modi",
+          "Ursula von der Leyen",
+          "Donald Trump",
+          "India-EU Free Trade Agreement",
+          "Global Trade Realignment"
+        ],
+        "biasOk": true,
+        "bias": {
+          "bias": 0,
+          "confidence": 0.7,
+          "method": "ollama",
+          "reasoning": "The article reports largely factual trade figures and quotes from both sides with relatively restrained language, though it leans on official and industry-friendly sources and omits critical perspectives. Its overall framing is favorable toward the deal without overt emotive polarity, so it reads as broadly centrist with some uncritical reliance on promotional statements.",
+          "techniques": [
+            "Source attribution to a single think tank (GTRI) for key trade figures, without independent verification",
+            "Positive-leaning verbs and phrases such as 'building new bridges' and 'stand together' from both leaders, adopting official framing uncritically",
+            "Omission of counterarguments, such as domestic opposition in Europe, agricultural or auto-sector concerns, or critics of the deal's terms",
+            "Reliance on 'trade analysts say' and 'as R Mukundan notes' without naming or contrasting dissenting analysts",
+            "Context framing via Trump's trade policies as a backdrop ('as Trump reshapes global trade') implying a contrast without explaining the specifics"
+          ],
+          "classification": "Center"
+        },
+        "biasCall": {
+          "ms": 2794.519679,
+          "input": 1204,
+          "output": 373,
+          "stop": "end_turn",
+          "requests": 1
+        }
+      },
+      "claude-repeat": {
+        "entOk": true,
+        "entities": [
+          {
+            "name": "Narendra Modi",
+            "type": "person",
+            "subtype": "politician",
+            "relevance": 0.9,
+            "mentions": 2,
+            "role": "protagonist"
+          },
+          {
+            "name": "Ursula von der Leyen",
+            "type": "person",
+            "subtype": "politician",
+            "relevance": 0.85,
+            "mentions": 2,
+            "role": "protagonist"
+          },
+          {
+            "name": "India",
+            "type": "location",
+            "subtype": "country",
+            "relevance": 0.9,
+            "mentions": 6,
+            "role": "protagonist"
+          },
+          {
+            "name": "European Union",
+            "type": "organization",
+            "subtype": "intergovernmental",
+            "relevance": 0.9,
+            "mentions": 5,
+            "role": "protagonist"
+          },
+          {
+            "name": "Global Trade Research Initiative (GTRI)",
+            "type": "organization",
+            "subtype": "ngo",
+            "relevance": 0.6,
+            "mentions": 3,
+            "role": "context"
+          },
+          {
+            "name": "Confederation of Indian Industry",
+            "type": "organization",
+            "subtype": "ngo",
+            "relevance": 0.5,
+            "mentions": 1,
+            "role": "context"
+          },
+          {
+            "name": "R Mukundan",
+            "type": "person",
+            "subtype": "executive",
+            "relevance": 0.45,
+            "mentions": 1,
+            "role": "context"
+          },
+          {
+            "name": "European Parliament",
+            "type": "organization",
+            "subtype": "intergovernmental",
+            "relevance": 0.4,
+            "mentions": 1,
+            "role": "context"
+          },
+          {
+            "name": "India-EU Trade Agreement",
+            "type": "event",
+            "subtype": "diplomatic",
+            "relevance": 0.85,
+            "mentions": 3,
+            "role": "protagonist"
+          },
+          {
+            "name": "Donald Trump",
+            "type": "person",
+            "subtype": "politician",
+            "relevance": 0.5,
+            "mentions": 1,
+            "role": "context"
+          },
+          {
+            "name": "Global Trade Realignment",
+            "type": "topic",
+            "subtype": "economic",
+            "relevance": 0.45,
+            "mentions": 1,
+            "role": "context"
+          }
+        ],
+        "entCall": {
+          "ms": 2882.733536,
+          "input": 1398,
+          "output": 588,
+          "stop": "end_turn",
+          "requests": 1
+        },
+        "notInText": [
+          "Narendra Modi",
+          "Ursula von der Leyen",
+          "India-EU Trade Agreement",
+          "Donald Trump",
+          "Global Trade Realignment"
+        ],
+        "biasOk": true,
+        "bias": {
+          "bias": 0,
+          "confidence": 0.72,
+          "method": "ollama",
+          "reasoning": "The article is largely factual, citing specific trade figures and named sources, and its tone is informational rather than emotionally charged. However, it leans on official government framing and pro-trade industry sources while omitting critical perspectives and downside risks, which tilts the piece toward favorable coverage of the agreement rather than full neutrality.",
+          "techniques": [
+            "Attributed quotation from official sources (Modi, von der Leyen) presented without critical counterweight",
+            "Reliance on promotional framing of the deal as 'mother of all deals' in the headline, adopting a participant's superlative",
+            "Selective sourcing: economic benefits drawn mainly from GTRI and CII, both pro-trade stakeholders, with no skeptical economist or labor/agricultural voice",
+            "Omission of potential costs and opposition: no mention of sectors that may face import competition, domestic critics, or the European Parliament debate's contested status beyond a single clause",
+            "Framing of trade liberalization as uniformly beneficial ('lower tariffs could benefit both sides') without discussing distributional effects",
+            "Context framing via Trump's trade policy as a backdrop ('new barriers being put up') that implicitly casts protectionism as the problem and the deal as a corrective"
+          ],
+          "classification": "Center"
+        },
+        "biasCall": {
+          "ms": 3061.2012109999996,
+          "input": 1204,
+          "output": 439,
+          "stop": "end_turn",
+          "requests": 1
+        }
+      },
+      "local": {
+        "entOk": true,
+        "entities": [
+          {
+            "name": "Narendra Modi",
+            "type": "person",
+            "subtype": "politician",
+            "relevance": 0.95,
+            "mentions": 1,
+            "role": "protagonist"
+          },
+          {
+            "name": "Ursula von der Leyen",
+            "type": "person",
+            "subtype": "politician",
+            "relevance": 0.85,
+            "mentions": 1,
+            "role": "protagonist"
+          },
+          {
+            "name": "Donald Trump",
+            "type": "person",
+            "subtype": "politician",
+            "relevance": 0.7,
+            "mentions": 1,
+            "role": "context"
+          },
+          {
+            "name": "India",
+            "type": "location",
+            "subtype": "country",
+            "relevance": 0.98,
+            "mentions": 5,
+            "role": "protagonist"
+          },
+          {
+            "name": "European Union",
+            "type": "organization",
+            "subtype": "intergovernmental",
+            "relevance": 0.97,
+            "mentions": 4,
+            "role": "protagonist"
+          },
+          {
+            "name": "Global Trade Research Initiative (GTRI)",
+            "type": "organization",
+            "subtype": "ngo",
+            "relevance": 0.6,
+            "mentions": 2,
+            "role": "context"
+          },
+          {
+            "name": "Confederation of Indian Industry",
+            "type": "organization",
+            "subtype": "ngo",
+            "relevance": 0.55,
+            "mentions": 1,
+            "role": "neutral"
+          },
+          {
+            "name": "AsR Mukundan",
+            "type": "person",
+            "subtype": "executive",
+            "relevance": 0.5,
+            "mentions": 1,
+            "role": "neutral"
+          },
+          {
+            "name": "India-European Union Free Trade Agreement",
+            "type": "event",
+            "subtype": "diplomatic",
+            "relevance": 0.92,
+            "mentions": 3,
+            "role": "protagonist"
+          },
+          {
+            "name": "European Parliament",
+            "type": "organization",
+            "subtype": "intergovernmental",
+            "relevance": 0.55,
+            "mentions": 1,
+            "role": "neutral"
+          },
+          {
+            "name": "International Trade",
+            "type": "topic",
+            "subtype": "economic",
+            "relevance": 0.8,
+            "mentions": 3,
+            "role": "context"
+          },
+          {
+            "name": "Global Trade Barriers",
+            "type": "topic",
+            "subtype": "policy",
+            "relevance": 0.65,
+            "mentions": 2,
+            "role": "context"
+          }
+        ],
+        "entCall": {
+          "ms": 98067.99297799997,
+          "input": 913,
+          "output": 400,
+          "stop": "end_turn",
+          "requests": 1
+        },
+        "notInText": [
+          "Narendra Modi",
+          "Ursula von der Leyen",
+          "Donald Trump",
+          "AsR Mukundan",
+          "India-European Union Free Trade Agreement",
+          "International Trade",
+          "Global Trade Barriers"
+        ],
+        "biasOk": true,
+        "bias": {
+          "bias": 0.05,
+          "confidence": 0.82,
+          "method": "ollama",
+          "reasoning": "The article is largely fact-focused and balanced in presenting economic data about the India-EU trade deal, but shows a subtle pro-EU/free-trade lean by foregrounding optimistic diplomatic quotes and omitting critical perspectives such as opposition from EU agricultural sectors, labor concerns, or developing-nation critiques of asymmetric trade terms. The headline and selected quotes implicitly frame Trump-era protectionism negatively without explicit editorializing, keeping the overall tone center but slightly tilted toward free-trade orthodoxy.",
+          "techniques": [
+            "Positive quotation framing (selecting diplomatic soundbites without critical scrutiny)",
+            "Absence of opposing viewpoints (no mention of agricultural concerns, EU farmer protests, or labor standard disputes)",
+            "Implicit Trump critique through contrast framing ('new barriers' vs 'new bridges') without explicit naming",
+            "Appeal to authority (relying on a single think tank GTRI and industry body CII without counterbalance)"
+          ],
+          "classification": "Center"
+        },
+        "biasCall": {
+          "ms": 72168.219269,
+          "input": 807,
+          "output": 222,
+          "stop": "end_turn",
+          "requests": 1
+        }
+      }
+    }
+  },
+  {
+    "id": 135284,
+    "outlet": "Fox News - World",
+    "title": "Trump’s Iran blockade nears crucial deadline as Tehran scrambles to keep regime afloat",
+    "outletBias": 0.5,
+    "runs": {
+      "claude": {
+        "entOk": true,
+        "entities": [
+          {
+            "name": "Donald Trump",
+            "type": "person",
+            "subtype": "politician",
+            "relevance": 0.95,
+            "mentions": 3,
+            "role": "protagonist"
+          },
+          {
+            "name": "Iran",
+            "type": "location",
+            "subtype": "country",
+            "relevance": 0.95,
+            "mentions": 8,
+            "role": "antagonist"
+          },
+          {
+            "name": "United States",
+            "type": "location",
+            "subtype": "country",
+            "relevance": 0.8,
+            "mentions": 4,
+            "role": "protagonist"
+          },
+          {
+            "name": "John Ratcliffe",
+            "type": "person",
+            "subtype": "politician",
+            "relevance": 0.6,
+            "mentions": 2,
+            "role": "neutral"
+          },
+          {
+            "name": "Scott Bessent",
+            "type": "person",
+            "subtype": "politician",
+            "relevance": 0.6,
+            "mentions": 2,
+            "role": "neutral"
+          },
+          {
+            "name": "Miad Maleki",
+            "type": "person",
+            "subtype": "academic",
+            "relevance": 0.55,
+            "mentions": 2,
+            "role": "neutral"
+          },
+          {
+            "name": "Brad Cooper",
+            "type": "person",
+            "subtype": "military_leader",
+            "relevance": 0.55,
+            "mentions": 2,
+            "role": "neutral"
+          },
+          {
+            "name": "U.S. Central Command (CENTCOM)",
+            "type": "organization",
+            "subtype": "military",
+            "relevance": 0.6,
+            "mentions": 3,
+            "role": "protagonist"
+          },
+          {
+            "name": "Central Intelligence Agency (CIA)",
+            "type": "organization",
+            "subtype": "government",
+            "relevance": 0.4,
+            "mentions": 1,
+            "role": "neutral"
+          },
+          {
+            "name": "U.S. Department of the Treasury",
+            "type": "organization",
+            "subtype": "government",
+            "relevance": 0.45,
+            "mentions": 2,
+            "role": "neutral"
+          },
+          {
+            "name": "Foundation for Defense of Democracies (FDD)",
+            "type": "organization",
+            "subtype": "ngo",
+            "relevance": 0.35,
+            "mentions": 1,
+            "role": "context"
+          },
+          {
+            "name": "Strait of Hormuz",
+            "type": "location",
+            "subtype": "strategic",
+            "relevance": 0.6,
+            "mentions": 3,
+            "role": "context"
+          }
+        ],
+        "entCall": {
+          "ms": 2847.631899,
+          "input": 1848,
+          "output": 649,
+          "stop": "end_turn",
+          "requests": 1
+        },
+        "notInText": [
+          "United States",
+          "Central Intelligence Agency (CIA)",
+          "U.S. Department of the Treasury"
+        ],
+        "biasOk": true,
+        "bias": {
+          "bias": 0.4,
+          "confidence": 0.75,
+          "method": "ollama",
+          "reasoning": "The article leans toward the administration's perspective, presenting its predictions and characterizations of Iran's economic collapse largely uncritically while drawing almost exclusively on US government and allied-aligned sources. Its emotionally charged headline and framing, along with the absence of opposing viewpoints or independent verification, reflect a center-right, pro-administration orientation rather than neutral reporting.",
+          "techniques": [
+            "Sourcing asymmetry: relies almost entirely on administration officials (Trump, Ratcliffe, Bessent) and a think-tank analyst, with no Iranian, independent economist, or critic voices",
+            "Affirmative framing of unverified predictions: administration projections about Iran's oil income and regime collapse are presented as likely outcomes rather than contested claims",
+            "Protagonist/antagonist framing: the US administration is cast as acting decisively against a regime described as struggling to survive",
+            "Emotionally loaded headline and promotional language: 'nears crucial deadline,' 'scrambles to keep regime afloat,' 'ECONOMIC FURY,' 'CHOKEHOLD,' 'breaking point'",
+            "Omission of legal, humanitarian, and escalation-risk context regarding the naval blockade and civilian economic impact",
+            "Inclusion of direct quotes from Trump with unsupported claims ('They have no oil, they have no money') presented without verification or counterpoint",
+            "Appeal to urgency and inevitability through deadline framing and 'for the first time in 47 years' rhetoric"
+          ],
+          "classification": "Center-Right"
+        },
+        "biasCall": {
+          "ms": 3518.1159450000005,
+          "input": 1460,
+          "output": 542,
+          "stop": "end_turn",
+          "requests": 1
+        }
+      },
+      "claude-repeat": {
+        "entOk": true,
+        "entities": [
+          {
+            "name": "Donald Trump",
+            "type": "person",
+            "subtype": "politician",
+            "relevance": 0.95,
+            "mentions": 3,
+            "role": "protagonist"
+          },
+          {
+            "name": "Iran",
+            "type": "location",
+            "subtype": "country",
+            "relevance": 0.95,
+            "mentions": 8,
+            "role": "antagonist"
+          },
+          {
+            "name": "United States",
+            "type": "location",
+            "subtype": "country",
+            "relevance": 0.8,
+            "mentions": 3,
+            "role": "protagonist"
+          },
+          {
+            "name": "Trump Iran Naval Blockade",
+            "type": "event",
+            "subtype": "conflict",
+            "relevance": 0.9,
+            "mentions": 5,
+            "role": "protagonist"
+          },
+          {
+            "name": "John Ratcliffe",
+            "type": "person",
+            "subtype": "politician",
+            "relevance": 0.6,
+            "mentions": 1,
+            "role": "neutral"
+          },
+          {
+            "name": "Scott Bessent",
+            "type": "person",
+            "subtype": "politician",
+            "relevance": 0.6,
+            "mentions": 1,
+            "role": "neutral"
+          },
+          {
+            "name": "Miad Maleki",
+            "type": "person",
+            "subtype": "academic",
+            "relevance": 0.55,
+            "mentions": 2,
+            "role": "neutral"
+          },
+          {
+            "name": "Brad Cooper",
+            "type": "person",
+            "subtype": "military_leader",
+            "relevance": 0.5,
+            "mentions": 1,
+            "role": "neutral"
+          },
+          {
+            "name": "U.S. Central Command (CENTCOM)",
+            "type": "organization",
+            "subtype": "military",
+            "relevance": 0.65,
+            "mentions": 3,
+            "role": "protagonist"
+          },
+          {
+            "name": "Foundation for Defense of Democracies (FDD)",
+            "type": "organization",
+            "subtype": "ngo",
+            "relevance": 0.35,
+            "mentions": 1,
+            "role": "context"
+          },
+          {
+            "name": "Strait of Hormuz",
+            "type": "location",
+            "subtype": "strategic",
+            "relevance": 0.6,
+            "mentions": 2,
+            "role": "context"
+          },
+          {
+            "name": "Iranian Oil Revenue Cutoff",
+            "type": "topic",
+            "subtype": "economic",
+            "relevance": 0.7,
+            "mentions": 4,
+            "role": "context"
+          }
+        ],
+        "entCall": {
+          "ms": 3018.1641149999996,
+          "input": 1848,
+          "output": 652,
+          "stop": "end_turn",
+          "requests": 1
+        },
+        "notInText": [
+          "United States",
+          "Trump Iran Naval Blockade",
+          "Iranian Oil Revenue Cutoff"
+        ],
+        "biasOk": true,
+        "bias": {
+          "bias": 0.4,
+          "confidence": 0.75,
+          "method": "ollama",
+          "reasoning": "No reasoning provided",
+          "techniques": [
+            "Loaded verbs and adjectives: 'Economic fury,' 'economic chokehold,' 'collapse risks,' 'breaking point' frame the sanctions as aggressive and the regime as fragile",
+            "Authority-based framing: heavy reliance on administration officials (Trump, Ratcliffe, Bessent) presented without counterweight",
+            "Source-sourcing imbalance: Fox News Digital article quotes an FDD fellow and former Treasury official, both of whom are sanctions hawks, with no dissenting or Iranian government perspective",
+            "Headline and subheading framing: 'Trump's Iran blockade' names the policy after the president, and 'Can Tehran outlast the pressure?' casts Iran as the opposing side in a contest",
+            "Omission bias: no analysis of humanitarian impacts on Iranian civilians, no assessment of whether blockade costs or escalation risks are borne by the US, and no independent economic data verifying the 'lose ALL oil income' claim",
+            "Predictive framing: confident projections of economic collapse by spring presented as analysis rather than contested forecasts",
+            "Quoted assertion without verification: Trump's 'They have no oil, they have no money, they have inflation' is reported as fact",
+            "Video and promotional elements ('Former Treasury official reveals...') emphasize drama and revelation over measured reporting"
+          ],
+          "classification": "Center-Right"
+        },
+        "biasCall": {
+          "ms": 3508.3806130000003,
+          "input": 1460,
+          "output": 489,
+          "stop": "end_turn",
+          "requests": 1
+        }
+      },
+      "local": {
+        "entOk": true,
+        "entities": [
+          {
+            "name": "Donald Trump",
+            "type": "person",
+            "subtype": "politician",
+            "relevance": 1,
+            "mentions": 3,
+            "role": "protagonist"
+          },
+          {
+            "name": "Miad Maleki",
+            "type": "person",
+            "subtype": "academic",
+            "relevance": 0.85,
+            "mentions": 2,
+            "role": "neutral"
+          },
+          {
+            "name": "Scott Bessent",
+            "type": "person",
+            "subtype": "politician",
+            "relevance": 0.75,
+            "mentions": 1,
+            "role": "protagonist"
+          },
+          {
+            "name": "John Ratcliffe",
+            "type": "person",
+            "subtype": "politician",
+            "relevance": 0.6,
+            "mentions": 1,
+            "role": "context"
+          },
+          {
+            "name": "Brad Cooper",
+            "type": "person",
+            "subtype": "military_leader",
+            "relevance": 0.65,
+            "mentions": 1,
+            "role": "protagonist"
+          },
+          {
+            "name": "United States",
+            "type": "location",
+            "subtype": "country",
+            "relevance": 1,
+            "mentions": 6,
+            "role": "protagonist"
+          },
+          {
+            "name": "Iran",
+            "type": "location",
+            "subtype": "country",
+            "relevance": 1,
+            "mentions": 10,
+            "role": "antagonist"
+          },
+          {
+            "name": "U.S. Central Command (CENTCOM)",
+            "type": "organization",
+            "subtype": "military",
+            "relevance": 0.75,
+            "mentions": 3,
+            "role": "protagonist"
+          },
+          {
+            "name": "Foundation for Defense of Democracies (FDD)",
+            "type": "organization",
+            "subtype": "ngo",
+            "relevance": 0.5,
+            "mentions": 1,
+            "role": "context"
+          },
+          {
+            "name": "Strait of Hormuz",
+            "type": "location",
+            "subtype": "strategic",
+            "relevance": 0.7,
+            "mentions": 2,
+            "role": "context"
+          },
+          {
+            "name": "Iran Naval Blockade",
+            "type": "topic",
+            "subtype": "policy",
+            "relevance": 0.95,
+            "mentions": 5,
+            "role": "protagonist"
+          },
+          {
+            "name": "Saudi Arabia",
+            "type": "location",
+            "subtype": "country",
+            "relevance": 0.45,
+            "mentions": 1,
+            "role": "context"
+          }
+        ],
+        "entCall": {
+          "ms": 161752.41134600004,
+          "input": 1141,
+          "output": 835,
+          "stop": "end_turn",
+          "requests": 1
+        },
+        "notInText": [
+          "United States",
+          "Iran Naval Blockade"
+        ],
+        "biasOk": true,
+        "bias": {
+          "bias": 0.55,
+          "confidence": 0.82,
+          "method": "ollama",
+          "reasoning": "The article frames the U.S. blockade in dramatic, urgent language ('economic fury', 'chokehold', 'scrambles') while sourcing exclusively from administration officials and a hawkish think-tank fellow, with no Iranian or neutral analytical perspective included. The embedded headline capitalization and sensationalist framing of the blockade as a dramatic showdown strongly align with a right-leaning editorial stance supportive of maximum pressure tactics.",
+          "techniques": [
+            "loaded headline language ('scrambles to keep regime afloat')",
+            "dramatic capitalization in embedded links ('ECONOMIC FURY SQUEEZES IRAN')",
+            "cherry-picked sourcing (FDD hawkish think tank, administration officials)",
+            "one-sided framing without Iranian perspective",
+            "fear/urgency appeals ('breaking point', 'crucial turning point', 'chokehold')",
+            "selective use of authority figures (CIA Director, Treasury Secretary) without counterbalancing voices",
+            "omission of diplomatic alternatives or international legal context",
+            "war-adjacent imagery juxtaposition (sea drone strike alongside sanctions coverage)"
+          ],
+          "classification": "Right"
+        },
+        "biasCall": {
+          "ms": 79487.28827699996,
+          "input": 918,
+          "output": 234,
+          "stop": "end_turn",
+          "requests": 1
+        }
+      }
+    }
+  }
+]
