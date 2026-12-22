@@ -262,12 +262,14 @@ export const entitySummaries = pgTable('entity_summaries', {
   articleContext: jsonb('article_context'), // { articleIds, articleTitles, dateRange }
   windowStats: jsonb('window_stats'), // { articles, outlets, stories, roles, avgSentiment }
   generatedAt: timestamp('generated_at').defaultNow(), // when this version was written
-  lastUpdated: timestamp('last_updated').defaultNow().notNull(), // last check, even if skipped
+  lastUpdated: timestamp('last_updated').defaultNow().notNull(), // last write to this row, by anything (profile, enrichment, image)
+  lastChecked: timestamp('last_checked'), // last refresh attempt by the scheduler, even if it skipped
 }, (table) => ({
   entityIdIdx: index('entity_summaries_entity_id_idx').on(table.entityId),
   trendingIdx: index('entity_summaries_trending_idx').on(table.trendingScore.desc()),
   mentionCountIdx: index('entity_summaries_mention_count_idx').on(table.mentionCount.desc()),
   lastUpdatedIdx: index('entity_summaries_last_updated_idx').on(table.lastUpdated.desc()),
+  lastCheckedIdx: index('entity_summaries_last_checked_idx').on(table.lastChecked.desc()),
 }))
 
 // Story redirects - old story IDs that dissolved during reclustering point at

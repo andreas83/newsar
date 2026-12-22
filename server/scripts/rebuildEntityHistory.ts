@@ -9,7 +9,8 @@
  *   --weeks N  only the last N weeks (default: since the entity's first summary)
  *
  * Writes happen in one transaction per entity, after all versions are built:
- *   - legacy history rows are marked superseded_at (kept, not deleted)
+ *   - replaced history rows are marked superseded_at (kept, not deleted); weeks
+ *     before the origin are left alone, so --weeks N is safe on a long timeline
  *   - one format-2 history row per past week that had material developments
  *   - the newest version becomes the current entity_summaries row
  *
@@ -103,10 +104,16 @@ async function rebuild(entityId: number, dryRun: boolean, weeksBack: number | nu
   const past = built.slice(0, -1)
 
   await db.transaction(async (tx) => {
-    // Keep the legacy record, but out of the timeline.
+    // Keep the legacy record, but out of the timeline. Only versions this run
+    // actually rebuilt are superseded: with --weeks N, superseding everything
+    // would hide every week before the origin, which nothing replaces.
     await tx.update(entitySummaryHistory)
       .set({ supersededAt: now })
-      .where(and(eq(entitySummaryHistory.entityId, entityId), isNull(entitySummaryHistory.supersededAt)))
+      .where(and(
+        eq(entitySummaryHistory.entityId, entityId),
+        isNull(entitySummaryHistory.supersededAt),
+        sql`coalesce(${entitySummaryHistory.windowStart}, ${entitySummaryHistory.generatedAt}) >= ${origin.toISOString()}::timestamp`,
+      ))
 
     // The current row is replaced below; archive it as superseded too.
     if (current?.summary) {
@@ -156,6 +163,9 @@ async function rebuild(entityId: number, dryRun: boolean, weeksBack: number | nu
       windowStats: latest.version.windowStats,
       generatedAt: latest.until,
       lastUpdated: now,
+      // a rebuilt profile is as fresh as a scheduled one; without this the next
+      // cron run would pick the entity straight back up
+      lastChecked: now,
     }
     await tx.insert(entitySummaries)
       .values({ entityId, ...version })

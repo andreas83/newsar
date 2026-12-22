@@ -26,6 +26,8 @@ const MIN_NEW_ARTICLES = 3
 const FIRST_WINDOW_DAYS = 14
 /** Cap for entities not refreshed in a long time. */
 const MAX_WINDOW_DAYS = 30
+/** How long a checked entity stays out of the queue, written or skipped. */
+const REFRESH_COOLDOWN_DAYS = 7
 const LEAD_CHARS = 500
 const DAY_MS = 86_400_000
 
@@ -245,7 +247,11 @@ export function cleanThemes(raw: any): string[] {
   const out: string[] = []
   for (const t of raw) {
     if (typeof t !== 'string') continue
-    const label = t.trim().replace(/\s+/g, ' ').slice(0, 40)
+    const full = t.trim().replace(/\s+/g, ' ')
+    // Cut at a word boundary: a mid-word cut ("Democratic Congres") both reads
+    // as broken in the theme strip and stops the label matching the same theme
+    // in neighbouring versions, which is what the strip compares.
+    const label = full.length <= 40 ? full : full.slice(0, 40).replace(/\s\S*$/, '')
     if (!label || GENERIC_THEMES.test(label) || seen.has(label.toLowerCase())) continue
     seen.add(label.toLowerCase())
     out.push(label)
@@ -332,11 +338,15 @@ export async function updateEntitySummary(entityId: number, options: { force?: b
 
   const now = new Date()
   const floor = new Date(now.getTime() - MAX_WINDOW_DAYS * DAY_MS)
+  // generated_at only dates a written version: a row can exist with no summary,
+  // left by a skipped check or by page-view enrichment (enrich.get.ts), and
+  // reading its date here would shrink the first version's window to nothing.
+  const previousVersionAt = existing?.summary ? existing.generatedAt : null
   // force reaches back to the cap so a stale profile can be rewritten even after a quiet week
   const since = options.force
     ? floor
-    : existing?.generatedAt
-      ? new Date(Math.max(existing.generatedAt.getTime(), floor.getTime()))
+    : previousVersionAt
+      ? new Date(Math.max(previousVersionAt.getTime(), floor.getTime()))
       : new Date(now.getTime() - FIRST_WINDOW_DAYS * DAY_MS)
 
   console.log(`Generating summary for ${entity.type}: ${entity.name} (window ${day(since)} → ${day(now)})`)
@@ -354,10 +364,18 @@ export async function updateEntitySummary(entityId: number, options: { force?: b
     options.force ? { minArticles: 1, allowContext: true } : {},
   )
 
-  const touch = () => db.update(entitySummaries).set({ lastUpdated: now }).where(eq(entitySummaries.entityId, entityId))
+  // Records that the scheduler looked at this entity. Written even when nothing
+  // is generated: without it an entity that cannot produce a version (all its
+  // mentions are old) stays at the head of the queue and starves the rest.
+  // generated_at stays null for a marker row: it dates a written version, and
+  // the refresh window starts from it, so a default now() here would shrink the
+  // window of the first version this entity ever gets.
+  const touch = () => db
+    .insert(entitySummaries)
+    .values({ entityId, lastChecked: now, generatedAt: null })
+    .onConflictDoUpdate({ target: entitySummaries.entityId, set: { lastChecked: now } })
 
   if (outcome.status === 'skipped') {
-    if (!existing) throw new Error(`No summary written for ${entity.name}: ${outcome.reason}`)
     await touch()
     console.log(`  Skipped ${entity.name}: ${outcome.reason}`)
     return 'skipped'
@@ -404,6 +422,7 @@ export async function updateEntitySummary(entityId: number, options: { force?: b
       windowStats: outcome.windowStats,
       generatedAt: now,
       lastUpdated: now,
+      lastChecked: now,
     }
     await tx.insert(entitySummaries)
       .values({ entityId, ...version })
@@ -415,14 +434,24 @@ export async function updateEntitySummary(entityId: number, options: { force?: b
 }
 
 /**
- * Get entities that need summary generation
- * Prioritizes: 1) No summary, 2) Stale summaries, 3) By mention count
+ * Entities whose profile should be rebuilt now, the most under-reported first.
+ *
+ * A candidate must have enough *new* coverage to produce a version, measured
+ * over the same window updateEntitySummary() will use (since the current
+ * version, capped at MAX_WINDOW_DAYS). Ordering by lifetime mention count and
+ * putting never-summarized entities first, as this did before, filled the queue
+ * with generic topics ("Baseball Game", "Strikes") whose mentions were all
+ * months old: they could never produce a version, nothing was written for them,
+ * so they held the head of the queue run after run and no entity that already
+ * had a profile was ever reached again.
+ *
+ * Staleness is read from last_checked, which only updateEntitySummary() writes.
+ * last_updated is also bumped by the page-view driven Wikidata enrichment in
+ * server/api/entities/enrich.get.ts, so viewing an entity page used to make its
+ * profile look freshly refreshed.
  */
 export async function getEntitiesNeedingSummary(limit: number = 20, force: boolean = false): Promise<number[]> {
   const db = getDatabase()
-
-  const sevenDaysAgo = new Date()
-  sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7)
 
   if (force) {
     // Force mode: Get top entities by mention count regardless of summary status
@@ -439,31 +468,29 @@ export async function getEntitiesNeedingSummary(limit: number = 20, force: boole
     return topEntities.map(e => e.entityId)
   }
 
-  // Normal mode: Prioritize unsummarized entities first, then stale ones
-  // This ensures if you've done top 500, next batch gets entities 501-600, not re-does top 500
-  const entitiesNeedingSummary = await db
-    .select({
-      entityId: articleEntities.entityId,
-      mentionCount: sql<number>`COUNT(*)::int`,
-      lastUpdated: entitySummaries.lastUpdated,
-    })
-    .from(articleEntities)
-    .leftJoin(entitySummaries, eq(articleEntities.entityId, entitySummaries.entityId))
-    .groupBy(articleEntities.entityId, entitySummaries.lastUpdated)
-    .having(sql`COUNT(*) >= 2`) // At least 2 mentions
-    .orderBy(
-      sql`CASE WHEN ${entitySummaries.lastUpdated} IS NULL THEN 0 ELSE 1 END`, // No summary first
-      sql`CASE WHEN ${entitySummaries.lastUpdated} < ${sevenDaysAgo} THEN 0 ELSE 1 END`, // Then stale
-      desc(sql`COUNT(*)`) // Then by mention count
-    )
-    .limit(limit)
+  // A first version may lean on context mentions (see selectArticles), later
+  // versions may not, so each threshold matches what buildEntityVersion needs.
+  const candidates = await db.execute(sql`
+    SELECT ae.entity_id AS id
+    FROM article_entities ae
+    JOIN articles a ON a.id = ae.article_id
+    LEFT JOIN entity_summaries es ON es.entity_id = ae.entity_id
+    WHERE a.published_at > greatest(
+            coalesce(CASE WHEN es.summary IS NOT NULL THEN es.generated_at END,
+                     now() - make_interval(days => ${FIRST_WINDOW_DAYS}::int)),
+            now() - make_interval(days => ${MAX_WINDOW_DAYS}::int))
+      AND a.published_at <= now()
+      AND (es.summary IS NULL OR lower(coalesce(ae.role, 'neutral')) <> 'context')
+      AND (es.entity_id IS NULL
+           OR coalesce(es.last_checked, es.last_updated)
+              < now() - make_interval(days => ${REFRESH_COOLDOWN_DAYS}::int))
+    GROUP BY ae.entity_id, (es.summary IS NULL)
+    HAVING COUNT(*) >= CASE WHEN (es.summary IS NULL) THEN 1 ELSE ${MIN_NEW_ARTICLES}::int END
+    ORDER BY COUNT(*) DESC
+    LIMIT ${limit}
+  `)
 
-  // Only return entities that actually need updates
-  const needsUpdate = entitiesNeedingSummary
-    .filter(e => !e.lastUpdated || e.lastUpdated < sevenDaysAgo)
-    .map(e => e.entityId)
-
-  return needsUpdate
+  return (candidates.rows as { id: number | string }[]).map(r => Number(r.id))
 }
 
 /**
