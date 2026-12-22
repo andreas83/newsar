@@ -212,7 +212,8 @@ export default defineEventHandler(async (event) => {
       },
       stockData,
     }
-  } catch (error) {
+  } catch (error: any) {
+    if (error?.statusCode === 404) throw error
     console.error(`Error fetching entity ${type}/${slug}:`, error)
     throw createError({
       statusCode: 500,

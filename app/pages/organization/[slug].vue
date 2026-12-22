@@ -271,6 +271,8 @@ const slug = route.params.slug as string
 
 // Fetch entity data
 const { data, pending, error } = await useFetch(`/api/entities/organization/${slug}`)
+// Real 404 status (not a soft 404) so search engines drop deleted entities
+if (import.meta.server && error.value?.statusCode === 404) setResponseStatus(useRequestEvent()!, 404)
 
 // Fetch active signal if this org has a stock ticker
 const stockTicker = computed(() => data.value?.stockData?.ticker)

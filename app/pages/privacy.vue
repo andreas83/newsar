@@ -33,7 +33,7 @@
 
           <h3>No Personal Data</h3>
           <p>
-            Newsar does not collect, store, or track:
+            Apart from messages you send us through the contact form (see below), Newsar does not collect, store, or track:
           </p>
           <ul>
             <li>Personal identification information</li>
@@ -43,6 +43,14 @@
             <li>Cookies or tracking pixels</li>
             <li>Location data</li>
           </ul>
+
+          <h3>Contact Form</h3>
+          <p>
+            If you send a message through the <NuxtLink to="/contact">contact form</NuxtLink>, we store your name,
+            the subject, your message, your email address if you give one, and the IP address the message came from
+            (to deal with abuse). We use the email address only to reply to you. To have a message deleted, or to ask
+            for information about you to be removed from Newsar, send a message with the subject "Removal Request".
+          </p>
 
           <h3>Anonymous Visitor Statistics</h3>
           <p>
@@ -138,7 +146,7 @@
           <h2>Changes to This Policy</h2>
           <p>
             We may update this privacy policy from time to time. Any changes will be reflected in the
-            "Last Updated" date below. Since Newsar doesn't collect user contact information, we cannot
+            "Last Updated" date below. Since Newsar doesn't keep a list of users, we cannot
             notify you of changes directly.
           </p>
 
@@ -157,7 +165,7 @@
           </div>
 
           <p class="text-sm text-ink-3 mt-12">
-            <strong>Last Updated:</strong> May 2, 2026
+            <strong>Last Updated:</strong> October 24, 2026
           </p>
 
           <div class="not-prose mt-8 text-center">

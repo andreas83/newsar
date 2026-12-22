@@ -1,5 +1,5 @@
 import { getDatabase } from '../database/db.js'
-import { articles, feeds, classifications, entities as entitiesTable, articleEntities } from '../database/schema.js'
+import { articles, feeds, classifications, entities as entitiesTable, articleEntities, suppressedEntities } from '../database/schema.js'
 import { eq, inArray, sql } from 'drizzle-orm'
 import { detectLanguage, iso3ToIso1 } from './languageDetector.js'
 import { classifyBias, getBiasLabel, type BiasResult } from './biasClassifier.js'
@@ -44,10 +44,20 @@ export async function storeArticleEntities(articleId: number, extractedEntities:
   if (subjectEntities.length === 0) return 0
 
   // Normalize all entity names
-  const normalizedEntities = subjectEntities.map(entity => ({
+  const allNormalized = subjectEntities.map(entity => ({
     ...entity,
     normalizedName: normalizeEntityName(entity.name, entity.type)
   }))
+
+  // Skip names removed on request (GDPR erasure) so their profile isn't recreated
+  const suppressed = await db
+    .select({ type: suppressedEntities.type, canonicalName: suppressedEntities.canonicalName })
+    .from(suppressedEntities)
+    .where(inArray(suppressedEntities.canonicalName, allNormalized.map(e => e.normalizedName)))
+  const normalizedEntities = allNormalized.filter(e =>
+    !suppressed.some(s => s.type === e.type && s.canonicalName === e.normalizedName)
+  )
+  if (normalizedEntities.length === 0) return 0
 
   // Batch check: Get all existing entities in one query
   const normalizedNames = normalizedEntities.map(e => e.normalizedName)

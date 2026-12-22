@@ -1,4 +1,4 @@
-import { pgTable, serial, text, timestamp, varchar, integer, real, jsonb, index, unique, uniqueIndex, customType, boolean, bigint, smallint } from 'drizzle-orm/pg-core'
+import { pgTable, serial, text, timestamp, varchar, integer, real, jsonb, index, unique, uniqueIndex, customType, boolean, bigint, smallint, primaryKey } from 'drizzle-orm/pg-core'
 import { sql } from 'drizzle-orm'
 
 // Custom vector type for pgvector
@@ -278,6 +278,18 @@ export const storyRedirects = pgTable('story_redirects', {
   createdAt: timestamp('created_at').defaultNow().notNull(),
 }, (table) => ({
   newIdIdx: index('story_redirects_new_id_idx').on(table.newId),
+}))
+
+// Suppressed entities - names removed on request (GDPR erasure); the
+// classifier skips them so deleted profiles are not recreated
+export const suppressedEntities = pgTable('suppressed_entities', {
+  type: varchar('type', { length: 50 }).notNull(),
+  canonicalName: varchar('canonical_name', { length: 255 }).notNull(),
+  reason: text('reason'),
+  requestedAt: timestamp('requested_at'),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+}, (table) => ({
+  pk: primaryKey({ columns: [table.type, table.canonicalName] }),
 }))
 
 // Story narratives - AI-written overview of a story (what, how it developed,

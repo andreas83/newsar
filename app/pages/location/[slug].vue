@@ -233,6 +233,8 @@ const slug = route.params.slug as string
 
 // Fetch entity data
 const { data, pending, error } = await useFetch(`/api/entities/location/${slug}`)
+// Real 404 status (not a soft 404) so search engines drop deleted entities
+if (import.meta.server && error.value?.statusCode === 404) setResponseStatus(useRequestEvent()!, 404)
 
 // Map
 const mapContainer = ref<HTMLElement | null>(null)

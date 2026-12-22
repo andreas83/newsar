@@ -45,6 +45,20 @@
             </div>
 
             <div>
+              <label for="email" class="block text-sm font-medium text-ink-2 mb-1">Email <span class="text-ink-4 font-normal">(optional)</span></label>
+              <input
+                id="email"
+                v-model="form.email"
+                type="email"
+                maxlength="254"
+                autocomplete="email"
+                class="w-full px-4 py-2.5 bg-paper border border-paper-3 rounded text-ink placeholder-ink-4 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
+                placeholder="you@example.com"
+              />
+              <p class="text-xs text-ink-4 mt-1">Only needed if you want a reply, e.g. for a removal request. Used for nothing else.</p>
+            </div>
+
+            <div>
               <label for="subject" class="block text-sm font-medium text-ink-2 mb-1">Subject</label>
               <select
                 id="subject"
@@ -57,6 +71,7 @@
                 <option value="Feature Request">Feature Request</option>
                 <option value="Source Suggestion">Source Suggestion</option>
                 <option value="General Question">General Question</option>
+                <option value="Removal Request">Removal Request</option>
                 <option value="Other">Other</option>
               </select>
             </div>
@@ -118,6 +133,7 @@
 <script setup lang="ts">
 const form = reactive({
   name: '',
+  email: '',
   subject: '',
   message: '',
 })
@@ -133,7 +149,7 @@ async function submit() {
   try {
     await $fetch('/api/contact', {
       method: 'POST',
-      body: { name: form.name, subject: form.subject, message: form.message },
+      body: { name: form.name, email: form.email, subject: form.subject, message: form.message },
     })
     submitted.value = true
   } catch (e: any) {
@@ -145,6 +161,7 @@ async function submit() {
 
 function reset() {
   form.name = ''
+  form.email = ''
   form.subject = ''
   form.message = ''
   submitted.value = false

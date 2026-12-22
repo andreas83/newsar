@@ -4,7 +4,7 @@ import { join } from 'path'
 export default defineEventHandler(async (event) => {
   const body = await readBody(event)
 
-  const { name, subject, message } = body || {}
+  const { name, email, subject, message } = body || {}
 
   if (!name || !subject || !message) {
     throw createError({ statusCode: 400, message: 'Name, subject, and message are required.' })
@@ -14,6 +14,12 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 400, message: 'Input too long.' })
   }
 
+  // Optional, only so we can reply
+  const replyTo = typeof email === 'string' ? email.trim() : ''
+  if (replyTo && (replyTo.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(replyTo))) {
+    throw createError({ statusCode: 400, message: 'Please enter a valid email address.' })
+  }
+
   const timestamp = new Date().toISOString()
   const ip = getRequestHeader(event, 'x-forwarded-for') || getRequestHeader(event, 'x-real-ip') || 'unknown'
 
@@ -21,6 +27,7 @@ export default defineEventHandler(async (event) => {
     `--- Contact Message [${timestamp}] ---`,
     `IP: ${ip}`,
     `Name: ${name.trim()}`,
+    `Email: ${replyTo || '(none)'}`,
     `Subject: ${subject.trim()}`,
     `Message:`,
     message.trim(),
