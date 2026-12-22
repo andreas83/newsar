@@ -558,5 +558,257 @@
         "f1": 0.02451188455008489
       }
     }
+  },
+  {
+    "training_date": "2026-10-25T02:00:25.543017",
+    "total_samples": 1488,
+    "total_features": 54,
+    "n_folds": 8,
+    "models": {
+      "xgb_4w_classifier": {
+        "roc_auc": 0.4814299758010553,
+        "accuracy": 0.5681853252444397,
+        "f1": 0.006944444444444444
+      },
+      "xgb_4w_alpha_classifier": {
+        "roc_auc": 0.4342078201999138,
+        "accuracy": 0.5702190562469603,
+        "f1": 0.0
+      },
+      "logreg_baseline": {
+        "roc_auc": 0.5240397172824193,
+        "accuracy": 0.5749879508966376,
+        "f1": 0.32131981373673757
+      },
+      "lgbm_4w_classifier": {
+        "roc_auc": 0.4995270727846653,
+        "accuracy": 0.5699969194473382,
+        "f1": 0.02451188455008489
+      }
+    }
+  },
+  {
+    "training_date": "2026-11-01T02:00:23.661997",
+    "total_samples": 1506,
+    "total_features": 54,
+    "n_folds": 8,
+    "models": {
+      "xgb_4w_classifier": {
+        "roc_auc": 0.48315131817318213,
+        "accuracy": 0.5701504443797871,
+        "f1": 0.018607305936073057
+      },
+      "xgb_4w_alpha_classifier": {
+        "roc_auc": 0.4386084475215076,
+        "accuracy": 0.5702190562469603,
+        "f1": 0.0
+      },
+      "logreg_baseline": {
+        "roc_auc": 0.5224988250510871,
+        "accuracy": 0.5674265284905955,
+        "f1": 0.3154664747869219
+      },
+      "lgbm_4w_classifier": {
+        "roc_auc": 0.49969835854758105,
+        "accuracy": 0.5699969194473382,
+        "f1": 0.02451188455008489
+      }
+    }
+  },
+  {
+    "training_date": "2026-11-08T02:00:22.314009",
+    "total_samples": 1524,
+    "total_features": 54,
+    "n_folds": 9,
+    "models": {
+      "xgb_4w_classifier": {
+        "roc_auc": 0.48188387385097076,
+        "accuracy": 0.5725112671667403,
+        "f1": 0.03169134265024676
+      },
+      "xgb_4w_alpha_classifier": {
+        "roc_auc": 0.4507468304156532,
+        "accuracy": 0.5689880261024355,
+        "f1": 0.0
+      },
+      "logreg_baseline": {
+        "roc_auc": 0.5304688286838218,
+        "accuracy": 0.5708956590962033,
+        "f1": 0.34069307910447955
+      },
+      "lgbm_4w_classifier": {
+        "roc_auc": 0.4984349888159044,
+        "accuracy": 0.5711800574298921,
+        "f1": 0.03660315663711249
+      }
+    }
+  },
+  {
+    "training_date": "2026-11-15T02:00:27.954179",
+    "total_samples": 1546,
+    "total_features": 54,
+    "n_folds": 9,
+    "models": {
+      "xgb_4w_classifier": {
+        "roc_auc": 0.4949406199248247,
+        "accuracy": 0.5629075397794772,
+        "f1": 0.009009009009009009
+      },
+      "xgb_4w_alpha_classifier": {
+        "roc_auc": 0.44437285424196593,
+        "accuracy": 0.5689880261024355,
+        "f1": 0.0
+      },
+      "logreg_baseline": {
+        "roc_auc": 0.528082051877321,
+        "accuracy": 0.5706921521371497,
+        "f1": 0.3389366351666832
+      },
+      "lgbm_4w_classifier": {
+        "roc_auc": 0.4978627928295522,
+        "accuracy": 0.5711800574298921,
+        "f1": 0.03660315663711249
+      }
+    }
+  },
+  {
+    "training_date": "2026-11-22T02:00:28.091977",
+    "total_samples": 1575,
+    "total_features": 54,
+    "n_folds": 9,
+    "models": {
+      "xgb_4w_classifier": {
+        "roc_auc": 0.4937150323498881,
+        "accuracy": 0.5641022829097042,
+        "f1": 0.009009009009009009
+      },
+      "xgb_4w_alpha_classifier": {
+        "roc_auc": 0.44657899015766844,
+        "accuracy": 0.5689880261024355,
+        "f1": 0.0
+      },
+      "logreg_baseline": {
+        "roc_auc": 0.5282052058030721,
+        "accuracy": 0.5646392702346894,
+        "f1": 0.3335414985595472
+      },
+      "lgbm_4w_classifier": {
+        "roc_auc": 0.49786866736072927,
+        "accuracy": 0.5703749044508261,
+        "f1": 0.036413288026191246
+      }
+    }
+  },
+  {
+    "training_date": "2026-11-29T02:00:26.501415",
+    "total_samples": 1601,
+    "total_features": 54,
+    "n_folds": 9,
+    "models": {
+      "xgb_4w_classifier": {
+        "roc_auc": 0.4984241095340324,
+        "accuracy": 0.5684916652794513,
+        "f1": 0.023947234906139016
+      },
+      "xgb_4w_alpha_classifier": {
+        "roc_auc": 0.45013220125828507,
+        "accuracy": 0.5689880261024355,
+        "f1": 0.0
+      },
+      "logreg_baseline": {
+        "roc_auc": 0.5302748789122439,
+        "accuracy": 0.5683396142314512,
+        "f1": 0.33533413377087046
+      },
+      "lgbm_4w_classifier": {
+        "roc_auc": 0.4980612391705786,
+        "accuracy": 0.5711800574298921,
+        "f1": 0.03660315663711249
+      }
+    }
+  },
+  {
+    "training_date": "2026-12-06T02:00:34.011202",
+    "total_samples": 1621,
+    "total_features": 54,
+    "n_folds": 10,
+    "models": {
+      "xgb_4w_classifier": {
+        "roc_auc": 0.4927029257003843,
+        "accuracy": 0.5785552974239664,
+        "f1": 0.012870340872889454
+      },
+      "xgb_4w_alpha_classifier": {
+        "roc_auc": 0.4453951934790735,
+        "accuracy": 0.543668170860613,
+        "f1": 0.0
+      },
+      "logreg_baseline": {
+        "roc_auc": 0.5282103325891863,
+        "accuracy": 0.5623603230575471,
+        "f1": 0.3433810938014255
+      },
+      "lgbm_4w_classifier": {
+        "roc_auc": 0.5015189316264426,
+        "accuracy": 0.5814304727395345,
+        "f1": 0.03294284097340124
+      }
+    }
+  },
+  {
+    "training_date": "2026-12-13T02:00:29.708673",
+    "total_samples": 1644,
+    "total_features": 54,
+    "n_folds": 10,
+    "models": {
+      "xgb_4w_classifier": {
+        "roc_auc": 0.4924968371154449,
+        "accuracy": 0.5769832021156883,
+        "f1": 0.023246996996996998
+      },
+      "xgb_4w_alpha_classifier": {
+        "roc_auc": 0.436984972716923,
+        "accuracy": 0.543668170860613,
+        "f1": 0.0
+      },
+      "logreg_baseline": {
+        "roc_auc": 0.5268007937629797,
+        "accuracy": 0.5619720669471755,
+        "f1": 0.3451256951525983
+      },
+      "lgbm_4w_classifier": {
+        "roc_auc": 0.5005690131618206,
+        "accuracy": 0.5814304727395345,
+        "f1": 0.03294284097340124
+      }
+    }
+  },
+  {
+    "training_date": "2026-12-20T02:00:28.142393",
+    "total_samples": 1668,
+    "total_features": 54,
+    "n_folds": 10,
+    "models": {
+      "xgb_4w_classifier": {
+        "roc_auc": 0.4965919809562376,
+        "accuracy": 0.5773572086608029,
+        "f1": 0.01706081081081081
+      },
+      "xgb_4w_alpha_classifier": {
+        "roc_auc": 0.445523159245843,
+        "accuracy": 0.543668170860613,
+        "f1": 0.0
+      },
+      "logreg_baseline": {
+        "roc_auc": 0.5251050870705288,
+        "accuracy": 0.5614230008896142,
+        "f1": 0.34216265268291596
+      },
+      "lgbm_4w_classifier": {
+        "roc_auc": 0.5006446162502598,
+        "accuracy": 0.5805830151124158,
+        "f1": 0.024144144144144144
+      }
+    }
   }
 ]

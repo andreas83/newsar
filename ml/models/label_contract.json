@@ -1,32 +1,32 @@
 {
-  "generated_at": "2026-10-24T00:15:07.905337",
+  "generated_at": "2026-12-22T00:15:07.839075",
   "criterion": "brier_skill > 0 on the live track record of the deciding score",
   "horizon_days": 28,
   "sources": {
     "heuristic": {
       "tradeable": false,
-      "reason": "brier_skill -0.0095 <= 0",
+      "reason": "brier_skill -0.0090 <= 0",
       "score": "signal_strength",
       "label_expr": "actual_change_4w - benchmark > 0",
-      "brier_skill": -0.009507747754281759,
-      "auc": 0.5033693224125093,
-      "auc_ci_low": 0.4494751501776824,
-      "auc_ci_high": 0.5539119399849637,
-      "n": 656,
-      "n_eff": 180
+      "brier_skill": -0.009031548972874726,
+      "auc": 0.5001970671767229,
+      "auc_ci_low": 0.45187603410095856,
+      "auc_ci_high": 0.5482162975461445,
+      "n": 831,
+      "n_eff": 227
     },
     "ml_model": {
       "tradeable": false,
-      "reason": "brier_skill -0.1342 <= 0",
+      "reason": "brier_skill -0.1063 <= 0",
       "score": "short_term_confidence",
       "label_expr": "actual_change_4w - benchmark > 0",
-      "brier_skill": -0.1342166093659325,
-      "auc": 0.4322830625056318,
-      "auc_ci_low": 0.3493223117139236,
-      "auc_ci_high": 0.5189814726526616,
-      "n": 366,
-      "n_eff": 111
+      "brier_skill": -0.10628873355571855,
+      "auc": 0.45886524822695035,
+      "auc_ci_low": 0.3602417274484718,
+      "auc_ci_high": 0.580549124661287,
+      "n": 496,
+      "n_eff": 153
     }
   },
-  "version": "a3a6483adff2063b"
+  "version": "af852cc07f1f3374"
 }
