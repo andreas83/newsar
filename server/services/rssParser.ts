@@ -11,6 +11,7 @@ const parser = new Parser({
       ['media:content', 'mediaContent'],
       ['content:encoded', 'contentEncoded'],
       ['description', 'description'],
+      ['dc:date', 'dcDate'], // RDF feeds (e.g. DW) date items here, not in pubDate
     ],
   },
 })
@@ -99,7 +100,11 @@ export async function parseFeed(feedId: number) {
           continue
         }
 
-        const title = item.title || 'Untitled'
+        // Google News search feeds append " - Publisher" to every title
+        const rawTitle = item.title || 'Untitled'
+        const title = feed.url.includes('news.google.com/rss')
+          ? rawTitle.replace(/\s+-\s+[^-]+$/, '').trim() || rawTitle
+          : rawTitle
 
         if (shouldSkipByTitle(title)) {
           console.log(`Skipping by title filter: ${title}`)
@@ -111,7 +116,8 @@ export async function parseFeed(feedId: number) {
         const contentHash = generateContentHash(content)
         // Some feeds publish future or unparseable dates; either would pin the
         // article to the top of every "latest" query.
-        const parsedDate = item.pubDate ? new Date(item.pubDate) : null
+        const rawDate = item.pubDate || item.isoDate || item.dcDate
+        const parsedDate = rawDate ? new Date(rawDate) : null
         const publishedAt = parsedDate && !isNaN(parsedDate.getTime()) && parsedDate.getTime() <= Date.now() + 3_600_000
           ? parsedDate
           : new Date()

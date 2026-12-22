@@ -84,6 +84,16 @@ process.on('SIGINT', shutdownBrowser)
  * Resolve Google News redirect URL using Puppeteer
  * This handles JavaScript redirects that fetch() can't follow
  */
+/** Google, its consent pages and its static/ad hosts: never the article itself */
+function isGoogleHost(url: string): boolean {
+  try {
+    const host = new URL(url).hostname
+    return /(^|\.)(google|gstatic|googleusercontent|googleadservices|doubleclick|googlesyndication)\.[a-z.]+$/.test(host)
+  } catch {
+    return true
+  }
+}
+
 export async function resolveWithPuppeteer(googleNewsUrl: string, timeout: number = 15000): Promise<string | null> {
   let page = null
 
@@ -98,13 +108,18 @@ export async function resolveWithPuppeteer(googleNewsUrl: string, timeout: numbe
     page.setDefaultNavigationTimeout(timeout)
     page.setDefaultTimeout(timeout)
 
-    // Listen for all requests to catch final URL
+    // From an EU server Google shows its cookie-consent page instead of redirecting;
+    // this cookie records the consent choice (necessary cookies only) up front.
+    await page.setCookie({ name: 'SOCS', value: 'CAI', domain: '.google.com', path: '/', secure: true })
+
+    // Track main-frame navigations only: sub-resources (gstatic scripts, ads) are not the article
     let finalUrl = googleNewsUrl
 
     page.on('response', (response) => {
       const url = response.url()
-      // Track the last non-Google URL we see
-      if (url && !url.includes('google.com') && !url.includes('googleadservices')) {
+      const request = response.request()
+      if (!request.isNavigationRequest() || request.frame() !== page!.mainFrame()) return
+      if (url && !isGoogleHost(url)) {
         finalUrl = url
       }
     })
@@ -122,10 +137,10 @@ export async function resolveWithPuppeteer(googleNewsUrl: string, timeout: numbe
     const currentUrl = page.url()
 
     // Use the current URL if it's not Google, otherwise use tracked finalUrl
-    const resolvedUrl = !currentUrl.includes('google.com') ? currentUrl : finalUrl
+    const resolvedUrl = !isGoogleHost(currentUrl) ? currentUrl : finalUrl
 
     // Check if we got a real article URL
-    if (resolvedUrl && resolvedUrl !== googleNewsUrl && !resolvedUrl.includes('google.com')) {
+    if (resolvedUrl && resolvedUrl !== googleNewsUrl && !isGoogleHost(resolvedUrl)) {
       console.log(`  Puppeteer resolved: ${resolvedUrl.substring(0, 80)}...`)
       return resolvedUrl
     }
